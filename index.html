@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="el" data-build="web">
+<head>
+<meta charset="utf-8">
+<title>Το τσουκάλι της εβδομάδας</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffcf1f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#43183f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Τσουκάλι">
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(fonts/sofia-sans-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(fonts/sofia-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-greek-600-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(fonts/sofia-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(fonts/sofia-sans-greek-700-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans";font-weight:700;font-display:swap;src:url(fonts/sofia-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans";font-weight:800;font-display:swap;src:url(fonts/sofia-sans-greek-800-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans";font-weight:800;font-display:swap;src:url(fonts/sofia-sans-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-greek-800-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-greek-900-normal.woff2) format("woff2");unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:900;font-display:swap;src:url(fonts/sofia-sans-extra-condensed-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f1c);--ink:light-dark(#2b1029,#fbeee0);--soft:light-dark(#6a4f66,#c7aec0);--y:light-dark(#ffcf1f,#43183f);--tint:light-dark(#fff3c4,#2d172b);--line:light-dark(#e5dbe3,#4a3046);--red:light-dark(#c92a16,#ff8a70);--leaf:light-dark(#1a7238,#7fd48f);--btn:light-dark(#2b1029,#ffcf1f);--onbtn:light-dark(#fff,#2b1029);--ld1:light-dark(#0000001a,#ffffff24);--ld2:light-dark(#fff,#2b1029);--ld3:light-dark(#c92a16,#ff8a70);--ld4:light-dark(#0000001f,#ffffff2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Sofia Sans",system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,48px)}h2{font-size:32px}h3{font-size:24px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;font-weight:700}
+button.go{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+button.txt{border:0;background:none;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}.soft{color:var(--soft)}.sm{font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#2b1029;--soft:#6a4f66;--y:#ffcf1f;--tint:#fff3c4;--line:#e5dbe3;--red:#c92a16;--leaf:#1a7238;--btn:#2b1029;--onbtn:#fff;--ld1:#0000001a;--ld2:#fff;--ld3:#c92a16;--ld4:#0000001f;}@media (prefers-color-scheme:dark){:root{--bg:#1d0f1c;--ink:#fbeee0;--soft:#c7aec0;--y:#43183f;--tint:#2d172b;--line:#4a3046;--red:#ff8a70;--leaf:#7fd48f;--btn:#ffcf1f;--onbtn:#2b1029;--ld1:#ffffff24;--ld2:#2b1029;--ld3:#ff8a70;--ld4:#ffffff2b;}}}
+body{padding-top:env(safe-area-inset-top)}
+</style>
+</head>
+<body>
+<style>
+claude-header{display:flex;align-items:center;height:36px;padding-inline:max(16px,4vw);background:var(--y);font-weight:800;font-size:15px;--claude-background:transparent;--claude-color:var(--ink)}
+.hero{background:var(--y);padding-block:6px 0}
+@media(max-width:899px){.hero svg{max-width:320px}.hero h1{font-size:clamp(30px,8.6vw,44px)}}
+.hero .wrap{display:grid;gap:4px;justify-items:center}.hero h1{justify-self:start}
+.hero svg{display:block;width:100%;max-width:470px;height:auto;margin-top:2px}
+#cPrice{font:900 66px "Sofia Sans Extra Condensed",sans-serif;fill:#c92a16}#cSub{font:700 17px "Sofia Sans",sans-serif;fill:#2b1029}
+</style>
+
+<main>
+<section id="v-week">
+  <div class="hero"><div class="wrap">
+    <h1>Τι τρώμε αυτή την εβδομάδα</h1>
+    <svg viewBox="0 8 400 228" role="img" id="crate" aria-label="Σύνολο εβδομάδας">
+      <defs>
+        <symbol id="tom" viewBox="0 0 60 60"><circle cx="30" cy="32" r="26" fill="#e23c22"/><path d="M52 18a26 26 0 0 1-38 34 30 30 0 0 0 38-34z" fill="#b42413"/><path d="M30 12l5-6 1 6 9-1-7 5 5 6-9-3-4 7-4-7-9 3 5-6-7-5 9 1z" fill="#2f7d32"/><ellipse cx="18" cy="26" rx="4" ry="7" fill="#ff8a6b" transform="rotate(28 18 26)"/></symbol>
+        <symbol id="oni" viewBox="0 0 60 66"><path d="M30 4c2 8 5 12 12 16 8 5 14 11 14 21 0 13-12 21-26 21S4 54 4 41c0-10 6-16 14-21 7-4 10-8 12-16z" fill="#d2872f"/><path d="M42 20c8 5 14 11 14 21 0 13-12 21-26 21 14-6 18-24 12-42z" fill="#a8611b"/><path d="M27 20c-8 8-11 24-5 39M33 20c5 9 7 25 2 40" fill="none" stroke="#f0b465" stroke-width="2"/></symbol>
+        <symbol id="lax" viewBox="0 0 120 110"><circle cx="60" cy="58" r="50" fill="#8cc24a"/><path d="M104 34a50 50 0 0 1-76 62c40 4 74-20 76-62z" fill="#5c9730"/><path d="M60 108C56 80 58 40 70 14M60 84c-12-14-24-20-38-22M60 66c12-14 22-20 36-22M63 44c-8-8-14-12-22-14" fill="none" stroke="#e2f2c0" stroke-width="4" stroke-linecap="round"/><path d="M14 40c10-26 40-38 62-28-20 2-46 10-62 28z" fill="#b5dd75"/></symbol>
+        <symbol id="kar" viewBox="0 0 50 130"><path d="M24 34C20 18 10 10 4 6c10 0 18 6 20 16C24 12 27 4 33 0c1 10-2 18-5 24 5-6 11-9 18-9-7 5-13 11-16 20z" fill="#3c8a34"/><path d="M12 38c6-7 22-7 28 0 3 6-6 60-14 88C18 98 9 44 12 38z" fill="#f0801f"/><path d="M40 38c3 6-6 60-14 88 2-30 4-64 0-93 6 0 11 1 14 5z" fill="#c95d0c"/><path d="M14 56h10M16 74h7M30 64h7" stroke="#ffb469" stroke-width="2.5" stroke-linecap="round"/></symbol>
+        <symbol id="mel" viewBox="0 0 70 120"><path d="M36 26c20 6 30 34 28 56-2 20-14 34-30 34S6 102 6 84c0-24 12-52 30-58z" fill="#5a2160"/><path d="M50 34c12 12 16 32 14 48-2 20-14 34-30 34 22-16 26-52 16-82z" fill="#3a0f42"/><path d="M22 30c4-8 10-10 12-24l8 2c-1 8 2 14 10 24-8 4-10 0-14 4-6-6-10 0-16-6z" fill="#3c8a34"/><path d="M18 58c-5 10-6 22-3 32" stroke="#9a62a2" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+      </defs>
+      <ellipse cx="200" cy="228" rx="186" ry="8" fill="#000" opacity=".16"/>
+      <path d="M34 132h332v30H34z" fill="#8f5722"/>
+      <use href="#kar" x="40" y="64" width="46" height="120" transform="rotate(-16 63 124)"/><use href="#kar" x="78" y="58" width="46" height="120" transform="rotate(-4 100 118)"/>
+      <use href="#lax" x="258" y="72" width="112" height="104"/><use href="#mel" x="216" y="82" width="62" height="106" transform="rotate(20 247 135)"/>
+      <use href="#oni" x="36" y="118" width="54" height="60"/><use href="#tom" x="92" y="116" width="60" height="60"/><use href="#oni" x="238" y="120" width="52" height="58"/><use href="#tom" x="302" y="124" width="56" height="56"/>
+      <path d="M194 118h12v92h-12z" fill="#e0b27a"/><path d="M202 118h4v92h-4z" fill="#b98247"/>
+      <use href="#tom" x="140" y="124" width="62" height="62"/><use href="#tom" x="196" y="126" width="58" height="58"/>
+      <g transform="rotate(-2.5 200 74)"><path d="M98 24h208v104H98z" fill="#000" opacity=".18"/><path d="M94 18h208v104H94z" fill="#fffdf6"/><path d="M99 23h198v94H99z" fill="none" stroke="#c92a16" stroke-width="2.5"/><circle cx="198" cy="28" r="3" fill="#8f5722"/>
+        <text id="cPrice" x="198" y="83" text-anchor="middle"></text><text id="cSub" x="198" y="107" text-anchor="middle"></text></g>
+      <path d="M24 158h352v32H24z" fill="#dc9a4e"/><path d="M24 182h352v8H24z" fill="#b97630"/><path d="M24 196h352v30H24z" fill="#dc9a4e"/><path d="M24 218h352v8H24z" fill="#b97630"/>
+      <path d="M40 152h22v76H40zM338 152h22v76h-22z" fill="#c4823a"/><path d="M56 152h6v76h-6zM354 152h6v76h-6z" fill="#9c611f"/><g fill="#6d3f12"><circle cx="50" cy="174" r="2.6"/><circle cx="50" cy="210" r="2.6"/><circle cx="348" cy="174" r="2.6"/><circle cx="348" cy="210" r="2.6"/></g>
+      <path d="M80 168c60 4 120-3 250 1M90 206c70-4 130 4 236 0" stroke="#c07d35" stroke-width="1.6" fill="none"/>
+    </svg>
+  </div></div>
+
+  <style>
+  .week{display:grid;gap:18px;padding-block:16px 32px}.plan{display:flex;flex-direction:column}.plan>button{align-self:start}
+  #setW>summary{border:1.5px solid var(--line);border-radius:12px;padding:8px 16px;justify-content:space-between;font-weight:400}#setW>summary b,#setW>summary #setS{display:block}#setW>summary #setS{font-size:15px;color:var(--soft)}#setW[open]>summary{margin-bottom:18px}
+  .today{background:var(--tint);border-radius:16px;padding:16px 18px 18px;display:grid;gap:8px}.today h2{font-size:34px}.today .row{margin-top:6px}.tn{border-top:1.5px solid var(--ld1);padding-top:8px;font-size:15px}.tn .txt{min-height:0;padding:0;font-size:15px}.tn a{color:inherit;font-weight:700}
+  .btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none;background:var(--btn);color:var(--onbtn)}
+  .day.now .date{color:var(--red)}.out{border-top:1.5px solid var(--line);padding-top:16px;margin-bottom:18px}
+  .ctl{display:grid;gap:16px;align-content:start}
+  .bud{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.bud label{font-weight:800;font-size:18px}
+  .eur{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}.eur input{width:84px;text-align:right;font-weight:800;font-size:20px}
+  input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;height:44px;padding:0;border:0;background:none;min-height:0}
+  input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--f,40%),var(--line) var(--f,40%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 1px 4px #0006}
+  input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:4px solid var(--bg)}
+  .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stp{display:grid;gap:4px;text-align:center}.stp>span{font-size:14px;font-weight:600;color:var(--soft)}
+  .stp div{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:10px}.stp b{font-size:20px;font-weight:800}.stp button{border:0;background:none;font-size:22px;padding:0;width:38px;line-height:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border-radius:22px;padding:8px 14px;font-weight:600}.chip[aria-pressed=true]{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+  details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}details>summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}details[open]>summary::after{transform:rotate(-135deg)}
+  #outC{gap:6px}#outC .chip{flex:1 1 40px;max-width:72px;padding-inline:4px;text-align:center}
+  #freq .num{min-width:42px;padding-inline:8px;justify-content:center}#freq [data-v="0"]{padding-inline:14px}
+  .grp{display:grid;gap:8px;margin-bottom:14px}
+  .warn{background:var(--red);color:var(--ld2);border-radius:12px;padding:14px 16px;display:grid;gap:10px}.warn button{background:var(--ld2);color:var(--ld3);border:0}
+  .day{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;padding-block:14px;border-top:1.5px solid var(--line)}
+  .date{font:900 24px/1 "Sofia Sans Extra Condensed",sans-serif}.date small{display:block;font:600 14px/1.4 "Sofia Sans",sans-serif;color:var(--soft)}
+  .slots{display:grid;gap:14px}
+  .cook h3{font-size:25px}.cook.done h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+  .cook .open{all:unset;cursor:pointer;display:block}.cook .open:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:4px}
+  .meta{font-size:15px;color:var(--soft);margin:3px 0 8px}.meta b{color:var(--ink)}
+  .cook .row button{min-height:40px;padding:6px 12px;font-size:15px}
+  .left{font-size:15px;color:var(--soft)}.left b{color:var(--ink);font-weight:600}
+  .note{font-size:15px;background:var(--tint);border-radius:8px;padding:8px 12px}
+  .facts{display:flex;gap:6px 22px;flex-wrap:wrap;padding-bottom:12px}.facts b{font:900 28px/1 "Sofia Sans Extra Condensed",sans-serif;margin-right:5px}
+  @media(min-width:900px){.week{grid-template-columns:360px minmax(0,1fr);gap:56px;padding-top:32px}#setW>summary{display:none}#setW{grid-column:1;grid-row:1/3}#today,.plan{grid-column:2}.week{grid-template-rows:auto 1fr;row-gap:8px}.hero .wrap{grid-template-columns:1fr 470px;align-items:center}.hero svg{margin-top:0}}
+  </style>
+  <div class="wrap week">
+    <div id="inst"></div><div id="today"></div>
+    <details id="setW"><summary><span><b>Ρυθμίσεις</b><span id="setS"></span></span></summary><div class="ctl">
+      <div class="bud"><label for="budget">Budget για φαγητό</label><span class="eur"><input id="budget" type="number" inputmode="decimal" min="5" max="300" step="1">€</span>
+        <input id="budgetR" type="range" min="10" max="100" step="1" aria-label="Budget με σύρσιμο"></div>
+      <div class="steps3">
+        <div class="stp"><span id="l-meals">Γεύματα</span><div><button data-a="step" data-k="meals" data-d="-1" aria-label="Λιγότερα γεύματα">−</button><b class="num" id="n-meals"></b><button data-a="step" data-k="meals" data-d="1" aria-label="Περισσότερα γεύματα">+</button></div></div>
+        <div class="stp"><span>Πρωινά</span><div><button data-a="step" data-k="brk" data-d="-1" aria-label="Λιγότερα πρωινά">−</button><b class="num" id="n-brk"></b><button data-a="step" data-k="brk" data-d="1" aria-label="Περισσότερα πρωινά">+</button></div></div>
+        <div class="stp"><span>Άτομα</span><div><button data-a="step" data-k="people" data-d="-1" aria-label="Λιγότερα άτομα">−</button><b class="num" id="n-people"></b><button data-a="step" data-k="people" data-d="1" aria-label="Περισσότερα άτομα">+</button></div></div>
+      </div>
+      <div class="grp" style="margin:0"><b id="l-freq">Πόσες φορές θες να μαγειρέψεις την εβδομάδα;</b><div class="chips" role="group" aria-labelledby="l-freq" id="freq"></div></div>
+      <div class="grp" style="margin:0"><span class="sm soft" id="l-eat">Εγώ τρώω</span><div class="chips" role="group" aria-labelledby="l-eat" id="eat1"></div>
+        <div class="grp" style="margin:0" id="eat2W" hidden><span class="sm soft" id="l-eat2">Ο άλλος τρώει</span><div class="chips" role="group" aria-labelledby="l-eat2" id="eat2"></div></div>
+        <p class="sm soft" id="eatEx"></p></div>
+      <div class="grp" style="margin:0"><span class="sm soft" id="l-how">Εκτός από κατσαρόλα και τηγάνι, έχω</span><div class="chips" role="group" aria-labelledby="l-how"><button class="chip" data-a="af" id="b-af">Air fryer</button><button class="chip" data-a="oven" id="b-oven">Φούρνο</button></div></div>
+      <button data-a="dis" id="b-dis" style="text-align:left">Τι δεν τρώω</button>
+      <details id="opt"><summary>Χρόνος και μέρα που αρχίζω</summary>
+        <div class="grp"><span class="sm soft">Χρόνος</span><div class="chips"><button class="chip" data-a="quick" id="b-quick">Μόνο έως 35 λεπτά</button></div></div>
+        <div class="grp"><label class="sm soft" for="start">Η εβδομάδα αρχίζει</label><select id="start"></select></div>
+      </details>
+      <button class="go" data-a="new" id="b-new">Φτιάξε άλλη εβδομάδα</button>
+      <p class="sm soft" id="hint">Ξεκίνησα με ένα παράδειγμα. Βάλε το δικό σου budget και αλλάζει αμέσως.</p>
+    </div></details>
+    <div class="plan"><div id="msg"></div><div id="days"></div><div class="grp out"><b id="l-out">Μέρες που τρώω έξω</b><div class="chips" role="group" aria-labelledby="l-out" id="outC"></div></div><div class="facts" id="facts"></div><button data-a="new">Φτιάξε άλλη εβδομάδα</button></div>
+  </div>
+</section>
+
+<section id="v-shop" hidden>
+  <style>
+  .top{background:var(--y);padding-block:14px 20px}.top p{max-width:60ch;margin-top:6px}
+  .tot{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-top:12px;font-weight:700}.tot b{font:900 44px/1 "Sofia Sans Extra Condensed",sans-serif;display:block}
+  .bar{height:12px;border-radius:6px;background:var(--ld4);overflow:hidden;display:flex;margin-top:10px}.bar i{display:block;height:100%}.bar .in{background:var(--leaf)}.bar .to{background:var(--red)}
+  #list{padding-block:8px 24px}#list h2{font-size:26px;padding:22px 0 6px}
+  .it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px;align-items:center;border-top:1.5px solid var(--line);padding-block:8px}
+  .it input[type=checkbox],.pick input{appearance:none;width:28px;height:28px;min-height:0;padding:0;border:2px solid var(--ink);border-radius:7px;margin:0;cursor:pointer;display:grid;place-items:center}
+  .it input:checked{background:var(--leaf);border-color:var(--leaf)}.it input:checked::after{content:"";width:7px;height:14px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+  .it label{cursor:pointer;padding-block:4px}.it label{display:block;padding-block:4px 0}.it label b{font-weight:700;font-size:17px}
+  .it.on label,.it.on .sub span{opacity:.5;text-decoration:line-through}
+  .pr{min-height:40px;padding:4px 10px;font-weight:800}.pr small{display:block;font-weight:600;font-size:13px;color:var(--soft);line-height:1.1}
+  .it .sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:15px;color:var(--soft)}.it .have{min-height:36px;padding:0;font-size:14px;color:var(--soft);font-weight:600}
+  .add{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px;margin-top:10px}
+  .kp{color:var(--leaf);font-weight:600}#keepL{margin:0;padding:0 0 12px;list-style:none;display:grid;gap:10px;max-width:65ch}#keepL b{display:block}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .empty{padding:36px 0;display:grid;gap:12px;justify-items:start}
+  </style>
+  <div class="top"><div class="wrap"><h1>Λίστα για ψώνια</h1>
+    <div class="tot"><span><b class="num" id="sTot"></b><span id="sSub"></span></span><span style="text-align:right;flex:none" id="sInW"><b class="num" id="sIn"></b>στο καλάθι</span></div>
+    <div class="bar" id="sBar"></div></div></div>
+  <div class="wrap"><div id="list"></div>
+    <h3>Κάτι ακόμα;</h3>
+    <form class="add" id="addF"><input id="addN" placeholder="π.χ. χαρτί κουζίνας" aria-label="Όνομα" maxlength="60" autocomplete="off"><input id="addE" type="number" inputmode="decimal" step="0.01" min="0" placeholder="€" aria-label="Τιμή"><button>Βάλ’ το</button></form>
+    <div class="acts"><button class="go" data-a="bought" id="b-bought">Τα ψώνισα</button><button data-a="receipt" id="b-rc" hidden>Φωτογραφία απόδειξης</button><button data-a="share">Κοινή λίστα</button><button data-a="send" id="b-send" hidden>Στείλε τη λίστα</button><button data-a="copy">Αντιγραφή λίστας</button></div><input type="file" id="rcF" accept="image/*" hidden aria-label="Φωτογραφία απόδειξης">
+    <details id="keepW" style="margin-top:18px"><summary>Πώς να αντέξουν όλη την εβδομάδα</summary><ul id="keepL"></ul></details>
+    <details><summary>Από πού είναι οι τιμές</summary><p class="sm" style="max-width:65ch;padding-bottom:12px">Ενδεικτικές τιμές Δεκεμβρίου 2026 από My market, Σκλαβενίτη, ΑΒ, Μασούτη, Market In και ρεπορτάζ για λαϊκές, κυρίως ιδιωτικής ετικέτας. Λαχανικά και κρέας τα υπολογίζω χύμα, με το κιλό. Όπου γράφει «εκτίμηση» δεν βρήκα τωρινή τιμή και έβαλα μια λογική. Πάτα πάνω σε μια τιμή και γράψε αυτή που βλέπεις στο ράφι. Θα τη θυμάμαι για τις επόμενες εβδομάδες.</p></details>
+  </div>
+</section>
+
+<section id="v-recipes" hidden>
+  <style>
+  .ask{display:grid;gap:10px;background:var(--tint);border-radius:14px;padding:16px;margin-top:18px}.ask textarea{min-height:76px;resize:vertical}
+  .scroll{overflow-x:auto;display:flex;gap:8px;padding-block:18px 8px;scrollbar-width:none}.scroll .chip{flex:none}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:36px}
+  .card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;align-content:start;border-top:1.5px solid var(--line);padding-block:14px}.card:focus-visible{outline:3px solid var(--red)}
+  .cw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-top:1.5px solid var(--line)}.cw .card{border-top:0}.cw .fav{margin-top:8px}
+  .card .st{font-weight:700;font-size:15px}.ok{color:var(--leaf)}.mis{color:var(--red)}
+  </style>
+  <div class="top"><div class="wrap"><h1>Συνταγές</h1><p>Πρώτα όσες βγαίνουν με αυτά που έχεις στο ντουλάπι.</p></div></div>
+  <div class="wrap">
+    <div class="ask" id="ask" hidden><label for="askT"><b>Θες κάτι άλλο;</b> Πες στον Claude τι έχεις και τι τραβάει η όρεξή σου.</label><textarea id="askT" maxlength="500" placeholder="π.χ. έχω κοτόπουλο, γιαούρτι και μισό λάχανο, θέλω κάτι γρήγορο και πικάντικο"></textarea><div class="row"><button class="go" data-a="ask" id="b-ask">Βρες μου συνταγή</button><span class="sm soft" id="askS" role="status"></span></div></div>
+    <input id="recQ" type="search" placeholder="Ψάξε φαγητό ή υλικό" aria-label="Ψάξε φαγητό ή υλικό" autocomplete="off" style="margin-top:18px">
+    <div class="scroll" id="filt"></div><p class="sm soft" id="offN"></p><div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="v-pantry" hidden>
+  <style>
+  .own{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1.5px solid var(--line);padding-block:8px}.own .q{display:flex;align-items:center;gap:4px}.own .q b{min-width:74px;text-align:center}.own .q button{width:42px;padding:0;font-size:20px}
+  #v-pantry h2{padding:26px 0 10px;font-size:26px}
+  .cols{display:grid;gap:0 48px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+  </style>
+  <div class="top"><div class="wrap"><h1>Τι έχω στο σπίτι</h1><p>Ό,τι βάλεις εδώ δεν το ξαναγοράζεις. Γεμίζει μόνο του όταν πατάς «Τα ψώνισα» και αδειάζει όταν πατάς «Το έφτιαξα».</p></div></div>
+  <div class="wrap cols">
+    <div><h2>Λάδι και μπαχαρικά</h2><div class="chips" id="spices"></div><h2>Υλικά</h2><div id="owned"></div></div>
+    <div><h2>Πρόσθεσε κάτι που έχεις</h2><input id="find" type="search" placeholder="Ψάξε υλικό" aria-label="Ψάξε υλικό" autocomplete="off"><div class="chips" id="addable" style="margin-top:12px"></div>
+    <h2>Εφαρμογή</h2><div class="chips" id="tools"><button data-a="share">Κοινή λίστα</button><button data-a="alerts" id="b-al" hidden>Ειδοποιήσεις</button><button data-a="move">Μεταφορά σε άλλη συσκευή</button></div>
+    <p class="sm soft" id="sync" style="margin-top:16px"></p></div>
+  </div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{color:var(--soft);text-decoration:none;font-weight:700;font-size:14px;display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;position:relative}nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--red)}nav a i{position:absolute;top:5px;left:calc(50% + 7px);background:var(--red);color:var(--ld2);font:800 13px/18px "Sofia Sans",sans-serif;min-width:18px;border-radius:9px;padding:0 5px;text-align:center}
+@media(min-width:900px){body{padding-bottom:40px}nav{position:sticky;top:0;inset:0 0 auto;border-top:0;border-bottom:1.5px solid var(--line);grid-template-columns:repeat(4,auto);justify-content:center;gap:28px}nav a{display:flex;font-size:16px;padding:12px 8px}nav a i{position:static}body{display:flex;flex-direction:column}claude-header{order:0}nav{order:1}main{order:2}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100%);max-width:none;margin:auto auto 0;border-radius:18px 18px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#1d0f1ca6}
+@media(min-width:700px){dialog{margin:auto;border-radius:18px}}
+.dh{position:sticky;top:0;background:var(--y);padding:16px 64px 14px 18px;z-index:2}.dh button.x{position:absolute;right:10px;top:10px;width:44px;padding:0;background:none;border:0;font-size:26px;line-height:1}
+.db{padding:16px 18px 28px;display:grid;gap:18px}
+.ing{list-style:none;margin:0;padding:0}.ing li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1.5px solid var(--line);padding-block:2px}.ing li>span{padding-block:6px}.chg{font-size:14px;font-weight:600;color:var(--soft)}.off s{color:var(--soft)}.sps{border-top:1.5px solid var(--line);display:flex;flex-wrap:wrap;gap:0 14px;padding-top:4px}.sps button{font-weight:600;font-size:15px}.ing li>b{text-align:right}.ing small{color:var(--soft);font-size:14px}
+ol.stp2{margin:0;padding-left:1.4em;display:grid;gap:12px}ol.stp2 li::marker{font-weight:800;color:var(--red)}
+.tip{background:var(--tint);border-radius:10px;padding:12px 14px}
+.big{font-size:clamp(21px,5.6vw,26px);line-height:1.4;min-height:32vh}
+.fav{width:44px;padding:0;border:0;background:none;display:grid;place-items:center;flex:none}.fav svg{width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2;stroke-linejoin:round}.fav[aria-pressed=true] svg{fill:var(--red)}.dh.two{padding-right:108px}.dh .fav{position:absolute;right:54px;top:10px}
+.rc{display:grid;grid-template-columns:32px minmax(0,1fr) 86px 86px;gap:6px 8px;align-items:center;border-top:1.5px solid var(--line);padding-block:10px}.rc>span{grid-column:2/-1;font-size:14px;color:var(--soft)}.rc select,.rc input{padding:6px 8px;min-height:42px}.rc input[type=number]{text-align:right}.rc .pick{display:grid}.rc small{grid-column:2/-1;color:var(--red);font-weight:600}.rc.off{opacity:.55}.pick input:checked{background:var(--leaf);border-color:var(--leaf)}.pick input:checked::after{content:"";width:7px;height:14px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.spin{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.spin i{display:block;height:100%;width:30%;background:var(--red);border-radius:3px;transition:width .3s}ol.how{margin:0;padding-left:1.3em;display:grid;gap:8px}code{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre{background:var(--tint);border-radius:10px;padding:12px;margin:0;overflow-x:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--btn);border-radius:12px;overflow:hidden}.seg button{border:0;border-radius:0;line-height:1.25}.seg small{display:block;font-weight:600;font-size:14px;opacity:.8}.seg [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.prog{display:flex;gap:4px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--red)}
+.cn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:12px 0}.opt span{font-weight:600;font-size:15px;color:var(--soft)}.opt em{font-style:normal;font-weight:800;grid-row:1/3;grid-column:2}
+#tm{display:grid;gap:6px;position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:6;max-width:460px;margin:auto;pointer-events:none}dialog #tm{position:sticky;bottom:0;left:0;right:0;padding:8px 12px}
+@media(min-width:900px){#tm{bottom:20px}}
+#tm button{pointer-events:auto;background:var(--btn);color:var(--onbtn);border:0;display:flex;justify-content:space-between;gap:12px;width:100%;box-shadow:0 3px 14px #0004}#tm button.end{background:var(--red);color:var(--ld2)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;background:var(--btn);color:var(--onbtn);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:7;box-shadow:0 3px 14px #0004}#toast span{flex:1}#toast button{flex:none;background:none;border:0;color:inherit;text-decoration:underline}
+</style>
+<nav aria-label="Μενού">
+  <a href="#week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Εβδομάδα</a>
+  <a href="#shop"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6M9 13v3M15 13v3"/></svg>Ψώνια<i id="badge" hidden></i></a>
+  <a href="#recipes"><svg viewBox="0 0 24 24"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2 12h3M19 12h3M9 3c-1 2 1 2 0 4M14 3c-1 2 1 2 0 4"/></svg>Συνταγές</a>
+  <a href="#pantry"><svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM6 10c0-2 1-3 2-3h8c1 0 2 1 2 3v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 13h12"/></svg>Ντουλάπι</a>
+</nav>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<div id="tm" aria-live="polite"></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="recipes.js"></script>
+<script src="data.js"></script>
+<script src="receipt.js"></script>
+<script src="rooms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
