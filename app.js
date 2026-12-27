@@ -235,7 +235,7 @@ function ctl() {
   $('b-oven').setAttribute('aria-pressed', p.oven); $('b-af').setAttribute('aria-pressed', !!p.af); $('b-quick').setAttribute('aria-pressed', p.quick);
   const t0 = iso(new Date()), o = []; for (let i = 0; i < 8; i++) { const d = addDays(t0, i); o.push(`<option value="${iso(d)}">${i === 0 ? 'Σήμερα' : i === 1 ? 'Αύριο' : cap(d.toLocaleDateString('el-GR', {weekday:'long', day:'numeric', month:'long'}))}</option>`); }
   if (act !== $('start')) { if (S.week.start < t0) o.unshift(`<option value="${esc(S.week.start)}">${esc(addDays(S.week.start, 0).toLocaleDateString('el-GR', {weekday:'long', day:'numeric', month:'long'}))}</option>`); $('start').innerHTML = o.join(''); $('start').value = S.week.start; }
-  $('setS').textContent = [num(p.budget) + ' €', p.meals + (p.meals === 1 ? ' γεύμα' : ' γεύματα'), p.brk ? p.brk + ' πρωινά' : '', p.people + (p.people === 1 ? ' άτομο' : ' άτομα'), p.cook ? p.cook + (p.cook === 1 ? ' μαγείρεμα' : ' μαγειρέματα') : ''].filter(Boolean).join(' · ');
+  $('setS').textContent = [p.meals + (p.meals === 1 ? ' γεύμα' : ' γεύματα'), p.brk ? p.brk + ' πρωινά' : '', p.people + (p.people === 1 ? ' άτομο' : ' άτομα'), p.cook ? p.cook + (p.cook === 1 ? ' μαγείρεμα' : ' μαγειρέματα') : ''].filter(Boolean).join(' · ');
   const stale = S.week.for !== key(p);
   $('b-new').textContent = stale ? 'Ξαναφτιάξε την εβδομάδα με αυτά' : 'Φτιάξε άλλη εβδομάδα';
   $('hint').hidden = meta.touched;
@@ -403,7 +403,10 @@ addEventListener('hashchange', route);
 /* Οι ρυθμίσεις μένουν κλειστές στο κινητό όταν υπάρχει ήδη πλάνο, για να φαίνεται πρώτα το σήμερα */
 const wide = matchMedia('(min-width:900px)'); let setBy = false;
 const setOpen = () => { if (!setBy || wide.matches) $('setW').open = wide.matches || !meta.touched || !!S.week.none; };
-$('setW').querySelector('summary').addEventListener('click', () => { setBy = true; }); wide.addEventListener('change', setOpen); setOpen();
+/* Στο κινητό το budget μένει πάντα έξω από τις ρυθμίσεις. Σε μεγάλη οθόνη είναι μαζί τους. */
+const putBud = () => { if (wide.matches) document.querySelector('#setW .ctl').prepend($('bud')); else $('today').before($('bud')); };
+$('setW').querySelector('summary').addEventListener('click', () => { setBy = true; }); wide.addEventListener('change', () => { putBud(); setOpen(); }); putBud(); setOpen();
+$('crate').addEventListener('click', () => { if (!wide.matches) { $('budget').focus(); $('budget').select(); } });
 
 /* ---------- Μήνυμα με αναίρεση ---------- */
 let tT;
@@ -632,7 +635,11 @@ function instView() {
 }
 function setup() {
   if (BUILD !== 'claude') { $('b-rc').hidden = false; $('b-send').hidden = !(N || navigator.share); $('b-al').hidden = !N; instView(); }
-  if (BUILD === 'web' && 'serviceWorker' in navigator && location.protocol !== 'file:') { navigator.serviceWorker.register('sw.js').catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
+  if (BUILD === 'web' && 'serviceWorker' in navigator && location.protocol !== 'file:') { 
+    /* Νέα έκδοση: φορτώνει μόνη της, αλλά ποτέ πάνω που κάνεις κάτι */
+    let had = !!navigator.serviceWorker.controller, fresh = false; const born = Date.now(), go = () => { if (fresh && !dlg.open && !timers.length) location.reload(); };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) { had = true; return; } fresh = true; if (Date.now() - born < 8000 && !document.activeElement.matches('input,textarea,select')) go(); });
+    navigator.serviceWorker.register('sw.js').then(g => { document.addEventListener('visibilitychange', () => { if (document.hidden) go(); else g.update().catch(() => {}); }); }).catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
   addEventListener('online', () => flush());
 }
 const MORE = {
@@ -696,6 +703,7 @@ const A = {
   af() { S.prefs.af = !S.prefs.af; S.prefs.m = {}; S.week.for !== key(S.prefs) ? prefChange() : commit('prefs'); },
   via(d) { S.prefs.m = {...(S.prefs.m || {}), [cur.id]:d.k}; commit('prefs'); openRec(cur.id, cur.i, cur.x); },
   oven() { S.prefs.oven = !S.prefs.oven; prefChange(); }, quick() { S.prefs.quick = !S.prefs.quick; prefChange(); },
+  bud(d) { const b = S.prefs.budget, n = +d.d > 0 ? Math.floor(b / 5) * 5 + 5 : Math.ceil(b / 5) * 5 - 5; if (n < 5 || n > 300) return; S.prefs.budget = n; $('budget').value = n; prefChange(); },
   setb(d) { S.prefs.budget = +d.v; prefChange(); }, setm(d) { let v = +d.v; while (v < 21 && K.mealsLeft(v, 7, 7 - offs().length) < +d.v) v++; S.prefs.meals = v; S.prefs.brk = 0; prefChange(); },
   new() { if (S.week.spent || S.week.meals.some(m => m.done)) put(head('Νέα εβδομάδα;') + '<div class="db"><p>Το τωρινό πλάνο φεύγει και μηδενίζει ό,τι ξόδεψες. Τα υλικά που έχεις μένουν στο ντουλάπι και τα χρησιμοποιώ πρώτα.</p><div class="row"><button class="go" data-a="new2">Φτιάξε νέα εβδομάδα</button><button data-a="close">Άσ’ το</button></div></div>'); else newWeek(); },
   new2: newWeek,

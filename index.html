@@ -85,12 +85,12 @@ claude-header{display:flex;align-items:center;height:36px;padding-inline:max(16p
   <style>
   .week{display:grid;gap:18px;padding-block:16px 32px}.plan{display:flex;flex-direction:column}.plan>button{align-self:start}
   #setW>summary{border:1.5px solid var(--line);border-radius:12px;padding:8px 16px;justify-content:space-between;font-weight:400}#setW>summary b,#setW>summary #setS{display:block}#setW>summary #setS{font-size:15px;color:var(--soft)}#setW[open]>summary{margin-bottom:18px}
-  .today{background:var(--tint);border-radius:16px;padding:16px 18px 18px;display:grid;gap:8px}.today h2{font-size:34px}.today .row{margin-top:6px}.tn{border-top:1.5px solid var(--ld1);padding-top:8px;font-size:15px}.tn .txt{min-height:0;padding:0;font-size:15px}.tn a{color:inherit;font-weight:700}
+  #inst:empty{display:none}.today{background:var(--tint);border-radius:16px;padding:16px 18px 18px;display:grid;gap:8px}.today h2{font-size:34px}.today .row{margin-top:6px}.tn{border-top:1.5px solid var(--ld1);padding-top:8px;font-size:15px}.tn .txt{min-height:0;padding:0;font-size:15px}.tn a{color:inherit;font-weight:700}
   .btn{display:inline-flex;align-items:center;min-height:44px;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none;background:var(--btn);color:var(--onbtn)}
   .day.now .date{color:var(--red)}.out{border-top:1.5px solid var(--line);padding-top:16px;margin-bottom:18px}
   .ctl{display:grid;gap:16px;align-content:start}
   .bud{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.bud label{font-weight:800;font-size:18px}
-  .eur{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}.eur input{width:84px;text-align:right;font-weight:800;font-size:20px}
+  .eur{display:flex;align-items:center;gap:6px;font-weight:800;font-size:20px}.eur input{width:84px;text-align:right;font-weight:800;font-size:20px}.eur .amt{display:flex;align-items:center;gap:6px}.eur button{width:44px;padding:0;font-size:22px;font-weight:800}@media(max-width:899.98px){#budgetR{display:none}.eur input{width:72px}#crate{cursor:pointer}}@media(min-width:900px){.eur button{display:none}}
   input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;height:44px;padding:0;border:0;background:none;min-height:0}
   input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red) var(--f,40%),var(--line) var(--f,40%))}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--red);border:4px solid var(--bg);box-shadow:0 1px 4px #0006}
@@ -118,10 +118,11 @@ claude-header{display:flex;align-items:center;height:36px;padding-inline:max(16p
   @media(min-width:900px){.week{grid-template-columns:360px minmax(0,1fr);gap:56px;padding-top:32px}#setW>summary{display:none}#setW{grid-column:1;grid-row:1/3}#today,.plan{grid-column:2}.week{grid-template-rows:auto 1fr;row-gap:8px}.hero .wrap{grid-template-columns:1fr 470px;align-items:center}.hero svg{margin-top:0}}
   </style>
   <div class="wrap week">
-    <div id="inst"></div><div id="today"></div>
-    <details id="setW"><summary><span><b>Ρυθμίσεις</b><span id="setS"></span></span></summary><div class="ctl">
-      <div class="bud"><label for="budget">Budget για φαγητό</label><span class="eur"><input id="budget" type="number" inputmode="decimal" min="5" max="300" step="1">€</span>
-        <input id="budgetR" type="range" min="10" max="100" step="1" aria-label="Budget με σύρσιμο"></div>
+    <div id="inst"></div>
+    <div class="bud" id="bud"><label for="budget">Budget εβδομάδας</label><span class="eur"><button data-a="bud" data-d="-5" aria-label="5 ευρώ λιγότερα">−</button><span class="amt"><input id="budget" type="number" inputmode="decimal" min="5" max="300" step="1">€</span><button data-a="bud" data-d="5" aria-label="5 ευρώ περισσότερα">+</button></span>
+      <input id="budgetR" type="range" min="10" max="100" step="1" aria-label="Budget με σύρσιμο"></div>
+    <div id="today"></div>
+    <details id="setW"><summary><span><b>Γεύματα, άτομα και άλλες ρυθμίσεις</b><span id="setS"></span></span></summary><div class="ctl">
       <div class="steps3">
         <div class="stp"><span id="l-meals">Γεύματα</span><div><button data-a="step" data-k="meals" data-d="-1" aria-label="Λιγότερα γεύματα">−</button><b class="num" id="n-meals"></b><button data-a="step" data-k="meals" data-d="1" aria-label="Περισσότερα γεύματα">+</button></div></div>
         <div class="stp"><span>Πρωινά</span><div><button data-a="step" data-k="brk" data-d="-1" aria-label="Λιγότερα πρωινά">−</button><b class="num" id="n-brk"></b><button data-a="step" data-k="brk" data-d="1" aria-label="Περισσότερα πρωινά">+</button></div></div>
