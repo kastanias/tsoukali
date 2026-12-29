@@ -40,6 +40,9 @@
     bmince:  {n:'Μοσχαρίσιος κιμάς', u:'g', pack:500, eur:6.85, a:'meat', k:215, p:19},
     chmince: {n:'Κιμάς κοτόπουλου', u:'g', pack:500, eur:4.50, a:'meat', k:150, p:19, est:1},
 
+    chwings: {n:'Φτερούγες κοτόπουλου', u:'g', pack:1000, eur:3.30, a:'meat', k:110, p:9.5, pc:[90,'φτερούγα','φτερούγες'], est:1},
+    chliver: {n:'Συκωτάκια κοτόπουλου', u:'g', pack:500, eur:2.00, a:'meat', k:119, p:17, est:1},
+
     egg:     {n:'Αυγά', u:'τμχ', pack:10, packn:'1 δεκάδα', eur:2.45, a:'fridge', k:72, p:6.3},
     feta:    {n:'Φέτα', u:'g', pack:400, eur:3.80, a:'fridge', k:265, p:15, pc:[100,'κομμάτι','κομμάτια']},
     yogurt:  {n:'Γιαούρτι στραγγιστό 2%', u:'g', pack:1000, eur:2.70, a:'fridge', k:70, p:8.5, cup:240},
@@ -57,10 +60,13 @@
     mavro:   {n:'Μαυρομάτικα', u:'g', pack:500, eur:1.30, a:'dry', k:335, p:23, cup:180},
     gigantes:{n:'Φασόλια γίγαντες', u:'g', pack:500, eur:2.55, a:'dry', k:335, p:21, cup:180},
     bulgur:  {n:'Πλιγούρι', u:'g', pack:500, eur:1.98, a:'dry', k:342, p:12, cup:180},
+    cream:   {n:'Κρέμα γάλακτος μαγειρικής 200 ml', u:'κουτάκι', us:'κουτάκια', pack:1, eur:1.30, a:'fridge', k:330, p:5, est:1},
     trahana: {n:'Τραχανάς', u:'g', pack:500, eur:2.50, a:'dry', k:350, p:14, cup:160},
     chickcan:{n:'Ρεβίθια κονσέρβα', u:'κονσέρβα', us:'κονσέρβες', pack:1, eur:1.00, a:'dry', k:270, p:15, est:1},
     beancan: {n:'Κόκκινα φασόλια κονσέρβα', u:'κονσέρβα', us:'κονσέρβες', pack:1, eur:1.00, a:'dry', k:250, p:16, est:1},
     tomcan:  {n:'Ψιλοκομμένη ντομάτα 400 γρ.', u:'κονσέρβα', us:'κονσέρβες', pack:1, eur:0.57, a:'dry', k:90, p:4},
+    sardcan: {n:'Σαρδέλες κονσέρβα', u:'κονσέρβα', us:'κονσέρβες', pack:1, eur:1.50, a:'dry', k:190, p:21, est:1},
+    fava:    {n:'Φάβα', u:'g', pack:500, eur:2.00, a:'dry', k:345, p:22, est:1},
     corn:    {n:'Καλαμπόκι 170 γρ.', u:'κουτάκι', us:'κουτάκια', pack:1, eur:0.69, a:'dry', k:130, p:4},
     tuna:    {n:'Τόνος σε νερό 140 γρ.', u:'κονσέρβα', us:'κονσέρβες', pack:1, eur:2.40, a:'dry', k:110, p:25},
     oats:    {n:'Βρώμη', u:'g', pack:500, eur:1.10, a:'dry', k:370, p:13, cup:90, est:1},
@@ -85,6 +91,7 @@
     bay:     {n:'Δάφνη', s:1, eur:0.70, a:'spice', est:1},
     vinegar: {n:'Ξίδι', s:1, eur:0.70, a:'spice', est:1},
     stock:   {n:'Κύβοι ζωμού', s:1, eur:1.20, a:'spice', est:1},
+    paste:   {n:'Πελτές ντομάτας', s:1, eur:0.80, a:'spice', est:1},
     mustard: {n:'Μουστάρδα', s:1, eur:1.10, a:'spice', est:1},
     soy:     {n:'Σόγια σος', s:1, eur:1.80, a:'spice', est:1},
     flour:   {n:'Αλεύρι', s:1, eur:0.70, a:'spice', est:1},
@@ -93,14 +100,14 @@
 
   /* Τι «δεν τρώω» κόβει ποια υλικά */
   const NO = {
-    chicken: ['Κοτόπουλο', ['chbreast', 'chlegs', 'chwhole', 'chmince']],
+    chicken: ['Κοτόπουλο', ['chbreast', 'chlegs', 'chwhole', 'chmince', 'chwings', 'chliver']],
     pork:    ['Χοιρινό', ['pmince', 'pneck', 'sausage']],
     beef:    ['Μοσχάρι', ['bmince']],
     cold:    ['Αλλαντικά', ['turkey', 'sausage']],
-    fish:    ['Ψάρι και τόνο', ['tuna', 'cod']],
-    pulse:   ['Όσπρια', ['lentil', 'beans', 'chick', 'chickcan', 'beancan', 'mavro', 'gigantes']],
+    fish:    ['Ψάρι και τόνο', ['tuna', 'cod', 'sardcan']],
+    pulse:   ['Όσπρια', ['lentil', 'beans', 'chick', 'chickcan', 'beancan', 'mavro', 'gigantes', 'fava']],
     egg:     ['Αυγά', ['egg']],
-    dairy:   ['Γαλακτοκομικά', ['feta', 'yogurt', 'milk', 'cheese']],
+    dairy:   ['Γαλακτοκομικά', ['feta', 'yogurt', 'milk', 'cheese', 'cream']],
     mush:    ['Μανιτάρια', ['mushroom']]
   };
   /* Με τι αλλάζει ένα υλικό: [υλικό, αναλογία]. '' = το παραλείπεις. Το πρώτο που τρως μπαίνει μόνο του. */
@@ -113,11 +120,13 @@
     pmince:[['chmince', 1], ['bmince', 1]], bmince:[['pmince', 1], ['chmince', 1]], chmince:[['pmince', 1], ['bmince', 1]],
     egg:[DROP], feta:[['cheese', .6], DROP], cheese:[['feta', 1.2], DROP], yogurt:[['feta', .4], DROP], milk:[DROP], turkey:[['cheese', .5], DROP],
     rice:[['bulgur', 1]], bulgur:[['rice', 1]], beancan:[['chickcan', 1]], chickcan:[['beancan', 1]], tomcan:[['tomato', 350]], corn:[DROP],
+    chwings:[['chlegs', .8]], chliver:[['chbreast', .9]], fava:[['lentil', 1]], sardcan:[['tuna', 1]], cream:[['milk', 200], ['yogurt', 150]],
     bread:[['pita', .5], DROP], pita:[['bread', 1.5]], oats:[DROP], mixveg:[['peas', .8], ['broccoli', 1]], spinach:[['broccoli', 1], ['peas', .8]], peas:[['mixveg', 1], ['gbeans', 1]]
   };
   /* Μικρή οδηγία όταν η αλλαγή θέλει προσοχή */
   const HOWTO = {
     'rice>bulgur':'Το πλιγούρι γίνεται πιο γρήγορα, δοκίμασέ το στα 10 λεπτά.', 'bulgur>rice':'Το ρύζι θέλει περίπου 18 λεπτά και λίγο παραπάνω νερό.',
+    'cream>milk':'Με γάλα η σάλτσα είναι πιο αραιή. Ρίξε μια κουταλιά αλεύρι στα μανιτάρια πριν το βάλεις.', 'cream>yogurt':'Βάλε το γιαούρτι αφού σβήσεις τη φωτιά, αλλιώς κόβει.', 'chliver>chbreast':'Κόψε το κοτόπουλο σε λεπτές λωρίδες και ψήσ’ το μέχρι να είναι λευκό μέσα.', 'chwings>chlegs':'Τα μπούτια θέλουν περίπου 10 λεπτά παραπάνω.',
     'milk>':'Στη θέση του γάλακτος βάλε την ίδια ποσότητα νερό.', 'lemon>':'Αν έχεις ξίδι, βάλε λίγο στη θέση του.', 'egg>':'Χωρίς αυγό το μείγμα είναι πιο μαλακό, πλάσε μικρά κομμάτια.',
     'potato>sweetpot':'Η γλυκοπατάτα μαλακώνει λίγο πιο γρήγορα.', 'potato>carrot':'Κόψε τα καρότα λεπτά, αλλιώς αργούν.', 'spinach>peas':'Ο αρακάς θέλει 5 λεπτά παραπάνω.',
     'pmince>chmince':'Ο κιμάς κοτόπουλου πρέπει να ψηθεί τελείως, χωρίς καθόλου ροζ.', 'tomcan>tomato':'Τρίψε τις ντομάτες στον τρίφτη.', 'mushroom>broccoli':'Κόψε το μπρόκολο πολύ μικρό και βάλε λίγο νερό στο τηγάνι.'
@@ -565,16 +574,16 @@
   }
   /* Πόσες μέρες αντέχει κάθε υλικό ωμό, σωστά φυλαγμένο. Ό,τι λείπει από εδώ αντέχει όλη την εβδομάδα. */
   const LIFE = {onion:21, garlic:30, potato:30, carrot:14, tomato:4, leek:7, caul:5, sweetpot:14, cucumber:5, banana:4, apple:21, cabbage:10, lettuce:5, lemon:14, pepper:6, broccoli:4, mushroom:4,
-    pmince:1, bmince:1, chmince:1, chbreast:1, chlegs:1, chwhole:1, sausage:1, pneck:3, egg:21, feta:7, yogurt:7, milk:5, cheese:7, turkey:4, bread:5, pita:5};
+    pmince:1, bmince:1, chmince:1, chbreast:1, chlegs:1, chwhole:1, chwings:1, chliver:1, sausage:1, pneck:3, cream:10, egg:21, feta:7, yogurt:7, milk:5, cheese:7, turkey:4, bread:5, pita:5};
   /* Αυτά σώζονται στην κατάψυξη, οπότε δεν πιέζουν το πλάνο τόσο */
-  const FZ = new Set(['pmince', 'bmince', 'chmince', 'chbreast', 'chlegs', 'chwhole', 'sausage', 'pneck', 'bread', 'pita']);
+  const FZ = new Set(['pmince', 'bmince', 'chmince', 'chbreast', 'chlegs', 'chwhole', 'chwings', 'chliver', 'sausage', 'pneck', 'bread', 'pita']);
   const life = id => LIFE[id] || 99;
   const due = r => Math.min(99, ...Object.keys(r.ing).filter(i => !FZ.has(i)).map(life)), dueMeat = r => Math.min(99, ...Object.keys(r.ing).filter(i => I[i].a === 'meat').map(life));
   /* Ποιο φαγητό πρέπει να μαγειρευτεί τώρα, όταν το επόμενο μαγείρεμα είναι τη μέρα nd: πρώτα τα λαχανικά που δεν σώζονται, μετά το κρέας για να μην καταψυχθεί */
   const pri = (r, nd) => (due(r) < nd ? -8 : 0) + (dueMeat(r) < nd ? -2.5 : 0) + Math.min(due(r), 30) * .08;
   const wasteOf = id => { const l = life(id); return FZ.has(id) ? .2 : l <= 5 ? .95 : l <= 7 ? .7 : l <= 14 ? .3 : l <= 30 ? .12 : .05; };
   /* Χύμα: το ζυγίζεις και παίρνεις όσο θες (γρ. ανά βήμα). Η τιμή μένει ανά pack. */
-  const STEP = {onion:150, potato:200, carrot:80, tomato:150, leek:200, sweetpot:250, cabbage:500, pneck:250, sausage:130, chlegs:300, pmince:100, bmince:100, chmince:100, chbreast:100};
+  const STEP = {onion:150, potato:200, carrot:80, tomato:150, leek:200, sweetpot:250, cabbage:500, pneck:250, sausage:130, chlegs:300, chwings:180, chliver:100, pmince:100, bmince:100, chmince:100, chbreast:100};
 
   /* Σε ποια μέρα (0 έως 6) πέφτει κάθε ένα από τα M γεύματα */
   /* off: μέρες που τρως έξω. Εκεί δεν μπαίνει ούτε γεύμα ούτε μαγείρεμα. */

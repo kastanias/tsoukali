@@ -182,13 +182,15 @@ claude-header{display:flex;align-items:center;height:36px;padding-inline:max(16p
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:36px}
   .card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;align-content:start;border-top:1.5px solid var(--line);padding-block:14px}.card:focus-visible{outline:3px solid var(--red)}
   .cw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-top:1.5px solid var(--line)}.cw .card{border-top:0}.cw .fav{margin-top:8px}
+  .srt{display:flex;gap:12px;align-items:center;padding-block:6px}.srt label{font-weight:700}.srt select{flex:1;max-width:320px;min-width:0}.srn{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;min-height:36px}
+  .nw{font:700 13px/1 "Sofia Sans",sans-serif;background:var(--btn);color:var(--onbtn);border-radius:6px;padding:3px 6px;vertical-align:middle;white-space:nowrap}
   .card .st{font-weight:700;font-size:15px}.ok{color:var(--leaf)}.mis{color:var(--red)}
   </style>
-  <div class="top"><div class="wrap"><h1>Συνταγές</h1><p>Πρώτα όσες βγαίνουν με αυτά που έχεις στο ντουλάπι.</p></div></div>
+  <div class="top"><div class="wrap"><h1>Συνταγές</h1><p>Ψάξε, διάλεξε κατηγορία ή βάλ’ τες στη σειρά που θες.</p></div></div>
   <div class="wrap">
     <div class="ask" id="ask" hidden><label for="askT"><b>Θες κάτι άλλο;</b> Πες στον Claude τι έχεις και τι τραβάει η όρεξή σου.</label><textarea id="askT" maxlength="500" placeholder="π.χ. έχω κοτόπουλο, γιαούρτι και μισό λάχανο, θέλω κάτι γρήγορο και πικάντικο"></textarea><div class="row"><button class="go" data-a="ask" id="b-ask">Βρες μου συνταγή</button><span class="sm soft" id="askS" role="status"></span></div></div>
     <input id="recQ" type="search" placeholder="Ψάξε φαγητό ή υλικό" aria-label="Ψάξε φαγητό ή υλικό" autocomplete="off" style="margin-top:18px">
-    <div class="scroll" id="filt"></div><p class="sm soft" id="offN"></p><div class="cards" id="cards"></div>
+    <div class="scroll" id="filt"></div><div class="srt"><label for="sort">Ταξινόμηση</label><select id="sort"></select></div><p class="sm soft srn"><span id="sortN" role="status"></span><span id="offN"></span></p><div class="cards" id="cards"></div>
   </div>
 </section>
 

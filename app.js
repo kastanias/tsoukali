@@ -17,8 +17,11 @@ let S = {
 /* claude: μέσα στο Claude, web: εγκατεστημένη από browser (iPhone), app: Android. N: η γέφυρα της Android εφαρμογής */
 const BUILD = document.documentElement.dataset.build || 'claude', N = window.TsoukaliApp || null;
 let meta = {base:{}, dirty:{}, tk:{}, touched:false, al:{on:false, eve:'20:00', cook:'17:00'}}, store = null, ready = false, busy = false, tab = 'week', filt = 'all', sample = null, timers = [], undo = null;
-try { const j = JSON.parse(localStorage.getItem(LS)); if (j && j.S) { S = {...S, ...j.S, prefs:{...S.prefs, ...(j.S.prefs || {})}}; meta = {...meta, ...j.meta}; timers = j.timers || []; } } catch (e) {}
+/* Πριν τρέξει πρώτη φορά μια νέα έκδοση, κρατάω αντίγραφο από ό,τι υπήρχε */
+const VER = '2026-12-29', BK = 'tsoukali-bk'; let raw0 = null;
+try { raw0 = localStorage.getItem(LS); const j = JSON.parse(raw0); if (j && j.S) { S = {...S, ...j.S, prefs:{...S.prefs, ...(j.S.prefs || {})}}; meta = {...meta, ...j.meta}; timers = j.timers || []; } } catch (e) {}
 const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify({S, meta, timers})); } catch (e) {} };
+if (meta.ver !== VER) { if (raw0) try { localStorage.setItem(BK, JSON.stringify({at:Date.now(), raw:raw0})); } catch (e) {} meta.ver = VER; if (raw0) saveLocal(); }
 
 /* Αλλαγή του χρήστη: αποθήκευση εδώ και στον λογαριασμό */
 let tFlush;
@@ -162,7 +165,7 @@ const via = (r, x) => { const p = S.prefs; if (!r.af) return 'std'; if (p.af && 
 const V = (r, x) => via(r, x) === 'af' ? {t:afT(r, x), act:r.af.act, how:'Air fryer', steps:r.af.steps, af:1} : r;
 const doses = (r, x) => { const a = Math.ceil(x / 2), b = Math.ceil(x / r.af.mp), L = []; if (r.af.side && a > 1) L.push(r.af.side + ' σε ' + a + ' δόσεις'); if (b > 1) L.push(r.af.meat + ' σε ' + b + ' δόσεις'); return L.length ? `Δεν χωράνε όλα μαζί στον κάδο. Ψήσε ${L.join(' και ')}.` : ''; };
 /* Ονόματα για μέσα σε πρόταση */
-const ACC = {pmince:'χοιρινό κιμά', bmince:'μοσχαρίσιο κιμά', chmince:'κιμά κοτόπουλου', cod:'μπακαλιάρο', tuna:'τόνο', trahana:'τραχανά', peas:'αρακά', tomcan:'ντομάτα κονσέρβα', corn:'καλαμπόκι', egg:'αυγό', cabbage:'λάχανο', yogurt:'γιαούρτι', cheese:'κίτρινο τυρί', turkey:'γαλοπούλα', bread:'ψωμί', pita:'πίτες', stock:'κύβο ζωμού', soy:'σόγια', sausage:'λουκάνικο', oil:'λάδι'};
+const ACC = {chwings:'φτερούγες', chliver:'συκωτάκια', sardcan:'σαρδέλες', cream:'κρέμα γάλακτος', paste:'πελτέ', pmince:'χοιρινό κιμά', bmince:'μοσχαρίσιο κιμά', chmince:'κιμά κοτόπουλου', cod:'μπακαλιάρο', tuna:'τόνο', trahana:'τραχανά', peas:'αρακά', tomcan:'ντομάτα κονσέρβα', corn:'καλαμπόκι', egg:'αυγό', cabbage:'λάχανο', yogurt:'γιαούρτι', cheese:'κίτρινο τυρί', turkey:'γαλοπούλα', bread:'ψωμί', pita:'πίτες', stock:'κύβο ζωμού', soy:'σόγια', sausage:'λουκάνικο', oil:'λάδι'};
 const nm = id => ACC[id] || I[id].n.toLowerCase(), base = r => r.base || r, qBase = (r, id, x) => qty(id, K.amt(base(r), id, x));
 const qAlt = (r, id, a, x) => qty(a[0], K.amt({ing:{[a[0]]:base(r).ing[id] * a[1]}}, a[0], x));
 const chg = r => r.sw ? Object.entries(r.sw).map(([id, a]) => a[0] ? nm(a[0]) + ' αντί για ' + nm(id) : 'χωρίς ' + nm(id)).join(', ') : '';
@@ -362,15 +365,24 @@ function shopView(t) {
 }
 
 /* ---------- Συνταγές ---------- */
-const FILT = [['all', 'Φαγητά', r => !r.b], ['fav', 'Αγαπημένα', r => isFav(r.id)], ['now', 'Με ό,τι έχω', (r, m) => !m.list.length], ['af', 'Air fryer', r => r.af], ['fast', 'Έως 30 λεπτά', r => V(r, Math.max(S.prefs.people, r.mn) * F()).t <= 30], ['noov', 'Χωρίς φούρνο', r => !r.oven || r.af], ['ch', 'Κοτόπουλο', r => ['chbreast', 'chlegs', 'chwhole'].some(i => i in r.ing)], ['pk', 'Κιμάς και χοιρινό', r => ['pmince', 'bmince', 'chmince', 'pneck', 'sausage'].some(i => i in r.ing)], ['fi', 'Ψάρι', r => 'cod' in r.ing || 'tuna' in r.ing], ['pulse', 'Όσπρια', r => ['lentil', 'beans', 'chick', 'chickcan', 'beancan', 'mavro', 'gigantes'].some(i => i in r.ing)], ['pa', 'Ζυμαρικά', r => 'pasta' in r.ing || 'orzo' in r.ing], ['ri', 'Ρύζι', r => 'rice' in r.ing], ['so', 'Σούπες', r => r.fam === 'soup' || /σούπα/i.test(r.n)], ['eg', 'Αυγά', r => 'egg' in r.ing && !r.b], ['sa', 'Σαλάτες', r => r.fam === 'salad'], ['nomeat', 'Χωρίς κρέας', r => !Object.keys(r.ing).some(i => I[i].a === 'meat' || ['tuna', 'cod', 'turkey'].includes(i))], ['fr', 'Για κατάψυξη', r => r.fr], ['brk', 'Πρωινό', r => r.b]];
+const FILT = [['all', 'Φαγητά', r => !r.b], ['fav', 'Αγαπημένα', r => isFav(r.id)], ['new', 'Νέες', r => r.nw], ['now', 'Με ό,τι έχω', (r, m) => !m.list.length], ['af', 'Air fryer', r => r.af], ['fast', 'Έως 30 λεπτά', r => V(r, Math.max(S.prefs.people, r.mn) * F()).t <= 30], ['noov', 'Χωρίς φούρνο', r => !r.oven || r.af], ['ch', 'Κοτόπουλο', r => ['chbreast', 'chlegs', 'chwhole', 'chmince', 'chwings', 'chliver'].some(i => i in r.ing)], ['pk', 'Κιμάς και χοιρινό', r => ['pmince', 'bmince', 'chmince', 'pneck', 'sausage'].some(i => i in r.ing)], ['fi', 'Ψάρι', r => ['cod', 'tuna', 'sardcan'].some(i => i in r.ing)], ['pulse', 'Όσπρια', r => ['lentil', 'beans', 'chick', 'chickcan', 'beancan', 'mavro', 'gigantes', 'fava'].some(i => i in r.ing)], ['pa', 'Ζυμαρικά', r => 'pasta' in r.ing || 'orzo' in r.ing], ['ri', 'Ρύζι', r => 'rice' in r.ing], ['so', 'Σούπες', r => r.fam === 'soup' || /σούπα/i.test(r.n)], ['eg', 'Αυγά', r => 'egg' in r.ing && !r.b], ['sa', 'Σαλάτες', r => r.fam === 'salad'], ['nomeat', 'Χωρίς κρέας', r => !Object.keys(r.ing).some(i => I[i].a === 'meat' || ['tuna', 'cod', 'turkey'].includes(i))], ['fr', 'Για κατάψυξη', r => r.fr], ['brk', 'Πρωινό', r => r.b]];
+/* Ταξινόμηση. Η σειρά που διαλέγεις μένει σε αυτή τη συσκευή. */
+const byHave = (a, b) => a.m.list.length ? b.m.list.length ? a.m.total - b.m.total : 1 : b.m.list.length ? -1 : b.r.yum - a.r.yum, by = (f, d) => (a, b) => d * (f(a) - f(b)) || a.c - b.c;
+const SORT = {have:['Με ό,τι έχω πρώτα', byHave], cheap:['Πιο φθηνές', by(o => Math.round(o.c * 100), 1)], fast:['Πιο γρήγορες', by(o => o.v.t, 1)], prot:['Περισσότερη πρωτεΐνη', by(o => o.nu.p, -1)], light:['Λιγότερες θερμίδες', by(o => o.nu.k, 1)], new:['Νέες πρώτα', (a, b) => (b.r.nw || 0) - (a.r.nw || 0) || a.c - b.c], abc:['Αλφαβητικά', (a, b) => a.r.n.localeCompare(b.r.n, 'el')]};
+const sortOf = () => SORT[meta.sort] ? meta.sort : 'have';
 function recipes() {
+  const so = sortOf();
   $('filt').innerHTML = FILT.map(f => `<button class="chip" data-a="filt" data-k="${f[0]}" aria-pressed="${filt === f[0]}">${f[1]}</button>`).join('');
   const f = FILT.find(x => x[0] === filt)[2], n = Math.max(1, S.prefs.people), q = nrm($('recQ').value.trim()), hit = r => !q || nrm(r.n + ' ' + Object.keys(r.ing).map(i => I[i].n).join(' ')).includes(q);
   const every = Object.values(RB), off = every.filter(r => gone({r:r.id})).length;
-  const L = every.filter(r => !gone({r:r.id}) && hit(r)).map(r => ({r, m:K.shopFor(K.needOf([{r:r.id, x:Math.max(n, r.mn) * F()}]), S.pantry, S.prices)})).filter(o => q && filt === 'all' ? 1 : f(o.r, o.m)).sort((a, b) => a.m.list.length ? b.m.list.length ? a.m.total - b.m.total : 1 : b.m.list.length ? -1 : b.r.yum - a.r.yum);
+  const L = every.filter(r => !gone({r:r.id}) && hit(r)).map(r => ({r, m:K.shopFor(K.needOf([{r:r.id, x:Math.max(n, r.mn) * F()}]), S.pantry, S.prices), c:K.portionCost(r, S.prices) * F(), nu:K.nutr(r), v:V(r, Math.max(n, r.mn) * F())})).filter(o => q && filt === 'all' ? 1 : f(o.r, o.m)).sort(SORT[so][1]);
   const mine = filt === 'all' || filt === 'fav' ? Object.entries(S.mine).filter(([k, r]) => (filt === 'all' || isFav(k)) && (!q || nrm(r.n).includes(q))).sort((a, b) => a[0] < b[0] ? 1 : -1).map(([k, r]) => `<div class="cw"><button class="card" data-a="open" data-r="${esc(k)}"><h3>${esc(r.n)}</h3><span class="soft">${esc(r.t)} λεπτά, ${esc(r.x)} μερίδες</span><span class="st">Από τον Claude</span></button>${heart(k, r.n)}</div>`).join('') : '';
-  $('cards').innerHTML = mine + L.map(({r, m, v = V(r, Math.max(n, r.mn) * F())}) => `<div class="cw"><button class="card" data-a="open" data-r="${r.id}"><h3>${r.n}</h3><span class="soft">${v.t} λεπτά · ${v.how} · ${eur(K.portionCost(r, S.prices) * F())} η μερίδα</span>${r.sw && Object.keys(r.sw).length ? `<span class="soft sm">Με αλλαγή: ${chg(r)}</span>` : ''}<span class="st ${m.list.length ? 'mis' : 'ok'}">${m.list.length ? 'Λείπουν ' + m.list.length + ', ' + eur(m.total) : 'Τα έχεις όλα'}</span></button>${heart(r.id, r.n)}</div>`).join('') || `<div class="empty"><p>${filt === 'fav' && !q ? 'Δεν έχεις αγαπημένα ακόμα. Πάτα την καρδιά δίπλα σε όποιο φαγητό σου αρέσει.' : q ? 'Δεν βρήκα συνταγή με αυτό.' : 'Δεν βγαίνει καμία εδώ. Πρόσθεσε υλικά στο Ντουλάπι ή πάτα «Φαγητά» για να τις δεις όλες.'}</p></div>`;
-  $('offN').innerHTML = off ? `Κρύβω ${off} ${off === 1 ? 'συνταγή' : 'συνταγές'} που δεν τρως. <button class="txt" data-a="dis">Άλλαξέ το</button>` : '';
+  /* Ό,τι θέλει φούρνο πάει στο τέλος, όταν δεν έχεις */
+  const noOv = o => S.prefs.oven === false && !!o.r.oven && !(S.prefs.af && o.r.af); L.sort((a, b) => noOv(a) - noOv(b));
+  const top = so === 'have' || so === 'new', all = L.length + (mine.match(/class="cw"/g) || []).length; $('sortN').textContent = all === 1 ? '1 συνταγή' : all + ' συνταγές'; if ($('sort').value !== so) $('sort').value = so;
+  const body = L.map(({r, m, v, c, nu}) => `<div class="cw"><button class="card" data-a="open" data-r="${r.id}"><h3>${r.n}${r.nw ? ' <i class="nw">Νέα</i>' : ''}</h3><span class="soft">${v.t} λεπτά · ${noOv({r}) ? 'Θέλει φούρνο' : v.how} · ${eur(c)} η μερίδα${so === 'prot' ? ` · ${Math.round(nu.p * (S.prefs.eat || 1))} γρ. πρωτεΐνη` : so === 'light' ? ` · ${Math.round(nu.k * (S.prefs.eat || 1) / 10) * 10} θερμίδες` : ''}</span>${r.sw && Object.keys(r.sw).length ? `<span class="soft sm">Με αλλαγή: ${chg(r)}</span>` : ''}<span class="st ${m.list.length ? 'mis' : 'ok'}">${m.list.length ? 'Λείπουν ' + m.list.length + ', ' + eur(m.total) : 'Τα έχεις όλα'}</span></button>${heart(r.id, r.n)}</div>`).join('');
+  $('cards').innerHTML = (top ? mine + body : body + mine) || `<div class="empty"><p>${filt === 'fav' && !q ? 'Δεν έχεις αγαπημένα ακόμα. Πάτα την καρδιά δίπλα σε όποιο φαγητό σου αρέσει.' : q ? 'Δεν βρήκα συνταγή με αυτό.' : 'Δεν βγαίνει καμία εδώ. Πρόσθεσε υλικά στο Ντουλάπι ή πάτα «Φαγητά» για να τις δεις όλες.'}</p></div>`;
+  $('offN').innerHTML = off ? `Κρύβω ${off} που δεν τρως. <button class="txt" data-a="dis">Άλλαξέ το</button>` : '';
 }
 
 /* ---------- Ντουλάπι ---------- */
@@ -601,9 +613,16 @@ addEventListener('submit', e => {
   if (e.target.id === 'joinF') { const r = ROOMS.readInvite($('joinT').value); if (!r) { $('roomE').textContent = 'Αυτή η πρόσκληση δεν είναι σωστή. Αντέγραψέ την ολόκληρη.'; return; } meta.room = r; attachRoom(false); dlg.close(); toast('Μπαίνεις στην κοινή λίστα'); }
   if (e.target.id === 'roomF') { const u = $('roomU').value.trim(); if (!ROOMS.okUrl(u)) { $('roomE').textContent = 'Η διεύθυνση πρέπει να τελειώνει σε firebasedatabase.app ή firebaseio.com.'; return; } meta.room = {u, c:ROOMS.newCode()}; attachRoom(true); shareDlg(); }
   if (e.target.id === 'moveF') { let o = null; try { const t = $('moveT').value; o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (x) {} if (!o || !o.S || !o.S.week) { $('moveE').textContent = 'Δεν είναι σωστό. Αντέγραψε ολόκληρο το κείμενο από την άλλη συσκευή.'; return; }
-    const u = snap('prefs', 'pantry', 'prices', 'week'), D = o.S; for (const k of DOCS) S[k] = k === 'prefs' ? {...S.prefs, ...tidy(k, D[k])} : tidy(k, D[k]); const add = []; for (const k in D.mine || {}) if (/^my-\d+$/.test(k)) { S.mine[k] = tidy(k, D.mine[k]); add.push(k); } commit(...DOCS, ...add); dlg.close(); location.hash = '#week'; toast('Φορτώθηκαν όλα', u); }
+    loadData(o.S); }
 });
 
+/* Φορτώνει δεδομένα από άλλη συσκευή ή από το αντίγραφο */
+function loadData(D) {
+  const u = snap('prefs', 'pantry', 'prices', 'week'); for (const k of DOCS) S[k] = k === 'prefs' ? {...S.prefs, ...tidy(k, D[k])} : tidy(k, D[k]);
+  const add = []; for (const k in D.mine || {}) if (/^my-\d+$/.test(k)) { S.mine[k] = tidy(k, D.mine[k]); add.push(k); }
+  commit(...DOCS, ...add); dlg.close(); location.hash = '#week'; toast('Φορτώθηκαν όλα', u);
+}
+const backup = () => { try { const b = JSON.parse(localStorage.getItem(BK)), o = JSON.parse(b.raw); return o.S && o.S.week ? {at:b.at, S:o.S} : null; } catch (e) { return null; } };
 /* ---------- Ειδοποιήσεις (μόνο στην εφαρμογή Android) ---------- */
 function planAlerts() {
   const w = S.week, L = [], at = (d, hm) => { const x = addDays(w.start, d), [h, m] = hm.split(':').map(Number); x.setHours(h, m, 0, 0); return x.getTime(); }, now = Date.now(), add = (t, h, x, tab) => { if (t > now + 30000 && L.length < 40) L.push({at:t, title:h, text:x, tab:tab || 'week'}); };
@@ -642,6 +661,7 @@ function setup() {
     navigator.serviceWorker.register('sw.js').then(g => { document.addEventListener('visibilitychange', () => { if (document.hidden) go(); else g.update().catch(() => {}); }); }).catch(() => {}); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
   addEventListener('online', () => flush());
 }
+function sendOut(t, ok) { if (N) return N.share(t); if (navigator.share) return navigator.share({text:t}).catch(() => {}); copyT(t).then(() => toast(ok), () => toast('Δεν μπόρεσα να αντιγράψω')); }
 const MORE = {
   receipt() { $('rcF').click(); }, rcAll() { rcApply(true); }, rcPrice() { rcApply(false); },
   share() { shareDlg(); }, alerts() { alertsDlg(); },
@@ -654,11 +674,11 @@ const MORE = {
     else { if (unsub) unsub(); unsub = store = null; ready = false; delete meta.room; meta.base = {}; meta.dirty = {}; meta.tk = {}; saveLocal(); connect(); }
     dlg.close(); toast('Η λίστα είναι πάλι μόνο δική σου');
   },
-  inv() { const t = 'Μπες στη λίστα μας στο Τσουκάλι. Άνοιξε την εφαρμογή, πάτα «Κοινή λίστα» και επικόλλησε:\n' + ROOMS.invite(meta.room); MORE.out(t, 'Η πρόσκληση αντιγράφηκε'); },
-  out(t, ok) { if (N) return N.share(t); if (navigator.share) return navigator.share({text:t}).catch(() => {}); copyT(t).then(() => toast(ok), () => toast('Δεν μπόρεσα να αντιγράψω')); },
-  send() { MORE.out(listText(), 'Η λίστα αντιγράφηκε'); },
+  inv() { const t = 'Μπες στη λίστα μας στο Τσουκάλι. Άνοιξε την εφαρμογή, πάτα «Κοινή λίστα» και επικόλλησε:\n' + ROOMS.invite(meta.room); sendOut(t, 'Η πρόσκληση αντιγράφηκε'); },
+  send() { sendOut(listText(), 'Η λίστα αντιγράφηκε'); },
   rules() { copyT(RULES).then(() => toast('Οι κανόνες αντιγράφηκαν'), () => toast('Διάλεξέ τους και αντέγραψέ τους με το χέρι')); },
-  move() { put(head('Μεταφορά σε άλλη συσκευή', 'Πλάνο, ντουλάπι, τιμές, αγαπημένα και όσα δεν τρως') + '<div class="db"><div class="grp"><b>Από εδώ</b><button class="go" data-a="moveOut" style="justify-self:start">Αντίγραψε τα δεδομένα μου</button><p class="sm soft">Στείλε το κείμενο στον εαυτό σου και φόρτωσέ το στην άλλη συσκευή.</p></div><form id="moveF" class="grp"><label for="moveT"><b>Εδώ</b></label><textarea id="moveT" rows="4" placeholder="Επικόλλησε το κείμενο" autocomplete="off"></textarea><button style="justify-self:start">Φόρτωσέ τα εδώ</button><p class="sm mis" id="moveE" role="status"></p></form></div>'); },
+  move() { const b = backup(); put(head('Μεταφορά σε άλλη συσκευή', 'Πλάνο, ντουλάπι, τιμές, αγαπημένα και όσα δεν τρως') + '<div class="db"><div class="grp"><b>Από εδώ</b><button class="go" data-a="moveOut" style="justify-self:start">Αντίγραψε τα δεδομένα μου</button><p class="sm soft">Στείλε το κείμενο στον εαυτό σου και φόρτωσέ το στην άλλη συσκευή.</p></div><form id="moveF" class="grp"><label for="moveT"><b>Εδώ</b></label><textarea id="moveT" rows="4" placeholder="Επικόλλησε το κείμενο" autocomplete="off"></textarea><button style="justify-self:start">Φόρτωσέ τα εδώ</button><p class="sm mis" id="moveE" role="status"></p></form>' + (b ? `<div class="grp"><b>Αντίγραφο ασφαλείας</b><p class="sm soft">Το κράτησα μόνο του πριν από την τελευταία ενημέρωση, ${esc(new Date(b.at).toLocaleString('el-GR', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}))}</p><button data-a="bkBack" style="justify-self:start">Γύρνα σε αυτό</button></div>` : '') + '</div>'); },
+  bkBack() { const b = backup(); if (b) loadData(b.S); },
   moveOut() { copyT('TSOUKALI ' + JSON.stringify({v:1, S})).then(() => toast('Αντιγράφηκαν'), () => toast('Δεν μπόρεσα να αντιγράψω')); },
   alOn() { meta.al.on = !meta.al.on; saveLocal(); if (meta.al.on && !N.canNotify()) N.askNotify(); pushAlerts(); alertsDlg(); }, alTest() { N.test(); toast('Έρχεται σε 5 δευτερόλεπτα. Κλείσε την οθόνη να δεις ότι δουλεύει'); }, alSet() { N.openSettings(); },
   instGo() { if (inst) { inst.prompt(); inst = null; instView(); $('inst').innerHTML = ''; } }, instNo() { meta.noInst = true; saveLocal(); instView(); }
@@ -732,12 +752,13 @@ const A = {
   pq(d) { const g = I[d.i], st = g.u !== 'g' ? 1 : g.pack >= 400 ? 100 : 50, v = (S.pantry[d.i] || 0) + st * d.d; if (v < 1) delete S.pantry[d.i]; else S.pantry[d.i] = v; pantryChange(); },
   undo() { if (!undo) return; if (undo.fn) undo.fn(); else { Object.assign(S, undo.S); commit(...undo.keys); } undo = null; $('toast').hidden = true; disDraw(); document.querySelectorAll('.fav').forEach(b => b.setAttribute('aria-pressed', isFav(b.dataset.r))); }
 };
-Object.assign(A, MORE);
+for (const k in MORE) { if (A[k]) throw Error('διπλή ενέργεια ' + k); A[k] = MORE[k]; }
 const pantryChange = () => commit('pantry');
 addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]) { e.preventDefault(); A[b.dataset.a](b.dataset); } });
 addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.t) tickItem(t.dataset.t, t.checked);
+  if (t.id === 'sort') { meta.sort = t.value; saveLocal(); recipes(); }
+  else if (t.dataset.t) tickItem(t.dataset.t, t.checked);
   else if (t.id === 'rcF') { const f = t.files && t.files[0]; t.value = ''; if (f) readReceipt(f); }
   else if (t.dataset.rc) rcChange(t);
   else if (t.id === 'alE' || t.id === 'alC') { if (/^\d\d:\d\d$/.test(t.value)) { meta.al[t.id === 'alE' ? 'eve' : 'cook'] = t.value; saveLocal(); pushAlerts(); } }
@@ -749,6 +770,7 @@ let raf = 0;
 $('budgetR').addEventListener('input', e => { S.prefs.budget = +e.target.value; $('budget').value = S.prefs.budget; if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (fresh()) build(S.week.seed || 15, null, 2000); render(); }); });
 $('find').addEventListener('input', pantry);
 $('recQ').addEventListener('input', recipes);
+$('sort').innerHTML = Object.entries(SORT).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
 $('askT').addEventListener('input', e => { try { localStorage.setItem('tsoukali-ask', e.target.value); } catch (x) {} });
 try { $('askT').value = localStorage.getItem('tsoukali-ask') || ''; } catch (e) {}
 addEventListener('submit', e => {
